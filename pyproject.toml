@@ -1,0 +1,20 @@
+[build-system]
+# 告诉pip使用setuptools来构建你的项目
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# 项目的元数据
+name = "mcf-mot"                # 这是用户用pip install的名字
+version = "2.1.0"
+description = "Mcfunction Object Template"
+readme = "README.md"
+authors = [{ name = "xiaodou123", email = "x859345316@163.com" }]
+license = { text = "MIT" }      # 选择你喜欢的许可证
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+# 这是定义命令行工具的核心！
+# 格式: 命令名 = "包名.模块名:函数名"
+my-tool = "mcf-mot.memory_stack:main"
