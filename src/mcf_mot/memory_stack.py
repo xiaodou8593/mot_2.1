@@ -134,7 +134,7 @@ if not anchor_found:
 
 # 获取路径参数
 module_path = os.getcwd()
-lib_path = sys.argv[0]
+lib_path = os.path.dirname(os.path.abspath(__file__))
 
 def folder_to_memory(folder_path):
     """将文件夹内容读取到内存"""
@@ -394,8 +394,18 @@ def run_mot():
     运行mot1.1终端
     """
     print("mot1.1 running.")
-    subprocess.run(['python', lib_path+'\\.mot.py'])
+    subprocess.run(['python', lib_path+'\\mot.py'])
     print('mot1.1 exit.')
+    modify_title()
+    read_stack_top()
+
+def run_mcfo():
+    """
+    创建对象格式文档
+    """
+    print("create mcfo running.")
+    subprocess.run(['python', lib_path+'\\create_mcfo.py'])
+    print('create mcfo exit.')
     modify_title()
     read_stack_top()
 
@@ -409,6 +419,7 @@ command_table = {'':run_mot, 'run':run_mot, 'stop':stop, 'save':save_memory}
 command_table |= {'push':stack_push, 'pop':stack_pop, 'merge':stack_merge}
 command_table |= {'mread':read_memories, 'sread':read_stack_top, 'print':print_memories}
 command_table |= {'make':create_folders, 'destroy':destroy_folders, 'inspect':inspect}
+command_table |= {'mcfo':run_mcfo}
 # 主程序
 while True:
     user_input = input().split(' ')

@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: mcf_mot
+Version: 2.1.5
+Summary: Mcfunction Object Template
+Author-email: xiaodou123 <x859345316@163.com>
+License: MIT
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# mot_2.1
+Mcfunction Object Template

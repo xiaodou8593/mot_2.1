@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 # 项目的元数据
-name = "mcf-mot"                # 这是用户用pip install的名字
-version = "2.1.0"
+name = "mcf_mot"                # 这是用户用pip install的名字
+version = "2.1.5"
 description = "Mcfunction Object Template"
 readme = "README.md"
 authors = [{ name = "xiaodou123", email = "x859345316@163.com" }]
@@ -15,6 +15,10 @@ requires-python = ">=3.8"
 dependencies = []
 
 [project.scripts]
-# 这是定义命令行工具的核心！
-# 格式: 命令名 = "包名.模块名:函数名"
-my-tool = "mcf-mot.memory_stack:main"
+mot = "mcf_mot.memory_stack:main"
+
+[tool.setuptools]
+# 1. 明确指定包目录，确保正确发现包
+packages = { find = { where = ["src"] } }
+# 声明包数据：针对包 "mcf_mot"，包含 memory_storage 目录下的所有文件
+package-data = { "mcf_mot" = ["memory_storage/*", "memory_storage/**/*"] }

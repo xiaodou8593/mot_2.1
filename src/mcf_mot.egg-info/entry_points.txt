@@ -1,0 +1,2 @@
+[console_scripts]
+mot = mcf_mot.memory_stack:main
