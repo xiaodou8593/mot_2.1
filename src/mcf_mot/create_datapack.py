@@ -1,20 +1,22 @@
 import os
 import sys
-import ctypes
-import ctypes.wintypes
+import subprocess
+import platform
 
-def close_file_explorer():
-    # 查找文件资源管理器窗口
-    hwnd = ctypes.windll.user32.FindWindowW("CabinetWClass", None)
-    if hwnd:
-        # 发送关闭消息
-        ctypes.windll.user32.PostMessageW(hwnd, 0x0010, 0, 0)  # WM_CLOSE
-        print("当前文件资源管理器窗口已关闭")
-    else:
-        print("未找到文件资源管理器窗口")
+def open_folder(path):
+    """跨平台打开文件夹"""
+    system = platform.system()
+    try:
+        if system == "Windows":
+            os.startfile(path)  # Windows 原生支持
+        elif system == "Darwin":  # macOS
+            subprocess.Popen(["open", path])
+        else:  # Linux 及其他 Unix-like
+            subprocess.Popen(["xdg-open", path])
+    except Exception as e:
+        print(f"无法打开文件夹: {e}")
 
-data_versions = {}
-
+# 获取用户输入
 name = input("输入数据包名称：")
 if name == '#':
     sys.exit(0)
@@ -22,13 +24,15 @@ namespace = input("请输入命名空间：")
 if namespace == '#':
     sys.exit(0)
 
-path = [name, 'data', namespace, 'function']
-try:
-    os.makedirs('/'.join(path))
-except:
-    pass
-file = open(f'{name}/pack.mcmeta', 'w', encoding='utf-8')
-file.write('''
+# 创建目录结构（使用 os.path.join 确保跨平台）
+base_dir = name
+data_dir = os.path.join(base_dir, "data", namespace, "function")
+os.makedirs(data_dir, exist_ok=True)
+
+# 写入 pack.mcmeta
+mcmeta_path = os.path.join(base_dir, "pack.mcmeta")
+with open(mcmeta_path, 'w', encoding='utf-8') as f:
+    f.write('''
 {
     "pack":{
         "description": "version- by-",
@@ -38,7 +42,6 @@ file.write('''
         "max_format": [107, 1]
     }
 }''')
-file.close()
 
-close_file_explorer()
-os.startfile(f'{name}\\data\\{namespace}\\function')
+# 打开函数文件夹
+open_folder(data_dir)

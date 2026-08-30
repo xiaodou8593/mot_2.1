@@ -1,21 +1,19 @@
-import os
+from pathlib import Path
 
-# 获取当前目录
-current_dir = os.getcwd()
-found_files = []
+def main():
+    current_dir = Path.cwd()
+    found = []
 
-# 遍历当前目录及其所有子目录
-for root, dirs, files in os.walk(current_dir):
-    for file in files:
-        if file.endswith('.mcfi'):
-            # 构建相对路径
-            relative_path = os.path.relpath(os.path.join(root, file), current_dir)
-            relative_path = relative_path.replace('\\','/').replace('.mcfi','')
-            found_files.append(relative_path)
+    for mcfi_path in current_dir.rglob('*.mcfi'):
+        # 转为相对路径，去掉 .mcfi 扩展名，并用正斜杠表示
+        rel = mcfi_path.relative_to(current_dir).with_suffix('').as_posix()
+        found.append(rel)
 
-if not found_files:
-    print("未找到任何.mcfi文件")
-else:
-    print(', '.join(found_files))
-    
-input()
+    if not found:
+        print("未找到任何.mcfi文件")
+    else:
+        print(', '.join(found))
+
+    input()
+
+main()
