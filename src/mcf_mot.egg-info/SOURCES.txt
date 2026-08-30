@@ -180,6 +180,7 @@ src/mcf_mot/memory_storage/std_mem/templates/_update_display.mcfi
 src/mcf_mot/memory_storage/std_mem/templates/_zero.mcfi
 src/mcf_mot/memory_storage/std_mem/templates/gen_set.mcfi
 src/mcf_mot/memory_storage/std_mem/templates/init.mcfi
+src/mcf_mot/memory_storage/std_mem/templates/init_operation.mcfi
 src/mcf_mot/memory_storage/std_mem/templates/main.mcfi
 src/mcf_mot/memory_storage/std_mem/templates/set.mcfi
 src/mcf_mot/memory_storage/std_mem/templates/set_operation.mcfi
