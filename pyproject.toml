@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 # 项目的元数据
 name = "mcf_mot"                # 这是用户用pip install的名字
-version = "2.1.7"
+version = "2.1.8"
 description = "Mcfunction Object Template"
 readme = "README.md"
 authors = [{ name = "xiaodou123", email = "x859345316@163.com" }]

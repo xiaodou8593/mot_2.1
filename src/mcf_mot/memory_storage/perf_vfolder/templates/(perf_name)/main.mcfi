@@ -6,7 +6,7 @@ execute unless entity @s[tag=perf_awake] run return fail
 execute unless entity @s[tag=perf_next_test] run return fail
 function marker_control:data/_get
 tag @s remove perf_next_test
-execute unless data storage marker_control:io result.perf_plates[0] run return run function perf:$(perf_name)/over
+execute unless data storage marker_control:io result.perf_plates[0] run return run function $(module_prefix)$(perf_name)/over
 
 data modify storage marker_control:io result.perf_plate set from storage marker_control:io result.perf_plates[0]
 data remove storage marker_control:io result.perf_plates[0]
